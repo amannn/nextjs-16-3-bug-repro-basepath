@@ -1,7 +1,8 @@
 import {test, expect} from '@playwright/test';
 
 // Hard navigation: the proxy redirect is applied correctly, including
-// the `basePath`. Passes on 16.3.
+// the `basePath`. Passes even on 16.3 (only client-side navigations
+// are affected).
 test('hard navigation to /a redirects to /', async ({page}) => {
   await page.goto('/base/path/a');
   await expect(page).toHaveURL('/base/path');

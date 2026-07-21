@@ -17,6 +17,7 @@ configured, the reconciled URL is committed **without the `basePath`**.
 | `16.2.10`          | works ✅ (URL becomes `/base/path`)             |
 | `16.3.0-preview.5` | broken ❌ (URL becomes `/`, `basePath` dropped) |
 | `16.3.0-canary.78` | broken ❌ (URL becomes `/`, `basePath` dropped) |
+| `16.3.0-canary.91` | broken ❌ (URL becomes `/`, `basePath` dropped) |
 
 ## The bug
 
@@ -86,6 +87,6 @@ the tests again — both pass.
 
 ## Environment
 
-- `next@16.3.0-canary.78`
+- `next@16.3.0-canary.91`
 - `react@19.2.3`, `react-dom@19.2.3`
 - App Router, dynamic `[slug]` segment, `basePath: '/base/path'`

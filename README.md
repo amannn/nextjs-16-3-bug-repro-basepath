@@ -1,5 +1,10 @@
 # Next.js: proxy redirect drops `basePath` from the URL on client-side navigation
 
+> **Update: Fixed** ✅ — resolved by
+> [vercel/next.js#95608](https://github.com/vercel/next.js/pull/95608)
+> (merged Jul 21, 2026), first shipped in `16.3.0-canary.92`. Both tests in
+> this repro pass as of `16.3.0-canary.92`/`.93`.
+
 Minimal reproduction (no dependencies beyond `next`/`react`) of a regression in
 Next.js 16.3 when a `basePath` is configured.
 
@@ -18,6 +23,8 @@ configured, the reconciled URL is committed **without the `basePath`**.
 | `16.3.0-preview.5` | broken ❌ (URL becomes `/`, `basePath` dropped) |
 | `16.3.0-canary.78` | broken ❌ (URL becomes `/`, `basePath` dropped) |
 | `16.3.0-canary.91` | broken ❌ (URL becomes `/`, `basePath` dropped) |
+| `16.3.0-canary.92` | fixed ✅ (via vercel/next.js#95608)             |
+| `16.3.0-canary.93` | fixed ✅                                        |
 
 ## The bug
 
@@ -87,6 +94,6 @@ the tests again — both pass.
 
 ## Environment
 
-- `next@16.3.0-canary.91`
+- `next@16.3.0-canary.93`
 - `react@19.2.3`, `react-dom@19.2.3`
 - App Router, dynamic `[slug]` segment, `basePath: '/base/path'`
